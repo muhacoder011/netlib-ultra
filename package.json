@@ -1,0 +1,10 @@
+{
+  "name": "netlib-ultra",
+  "version": "1.0.0",
+  "description": "O'zbekiston Ta'lim Portali",
+  "scripts": {
+    "generate": "node generate_schools.js",
+    "dev": "npm run generate && npx -y serve -l 3000",
+    "start": "npm run dev"
+  }
+}

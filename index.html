@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netlib Ultra — O'zbekiston Ta'lim Portali</title>
+  <meta name="description" content="O'zbekiston ta'lim portali - Maktablar ro'yxati, darsliklar, jadval, DTM va uyga vazifa" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span style="font-size: 1.8rem;">🎓</span> Netlib Ultra
+    </div>
+    <nav>
+      <a href="#" onclick="showSection('home')" class="active" id="nav-home">Asosiy</a>
+      <a href="#" onclick="showSection('dtm')" id="nav-dtm">DTM Test</a>
+      <a href="#" onclick="showSection('homework')" id="nav-homework">Uyga vazifa</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    
+    <!-- HOME SECTION -->
+    <section id="homeSection" class="animate-in">
+      <div class="hero">
+        <h1>O'zbekiston Ta'lim Portali</h1>
+        <p>Barcha viloyat va tumanlardagi ta'lim muassasalari, dars jadvallari va elektron darsliklar bazasi.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Selection Card -->
+        <div class="card">
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem;">
+            <div style="font-size: 1.5rem;">🏫</div>
+            <h2>Maktabni tanlang</h2>
+          </div>
+          
+          <div class="form-group">
+            <label>Viloyat</label>
+            <select id="regionSelect" disabled>
+              <option value="">Yuklanmoqda...</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Tuman / Shahar</label>
+            <select id="districtSelect" disabled>
+              <option value="">-- Avval viloyatni tanlang --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Maktab</label>
+            <select id="schoolSelect" disabled>
+              <option value="">-- Avval tumanni tanlang --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Sinf</label>
+            <select id="gradeSelect" disabled>
+              <option value="">-- Avval maktabni tanlang --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Details Card -->
+        <div id="subjectsCard" class="card hidden">
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem; justify-content: space-between;">
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <div style="font-size: 1.5rem;">📚</div>
+              <h2>Darsliklar va Fanlar</h2>
+            </div>
+            <button class="btn btn-primary" onclick="exportTextbooksPDF()">📄 Darsliklarni yuklab olish</button>
+          </div>
+          <p style="margin-bottom: 1rem; color: var(--text-muted);">Tanlangan sinf uchun darsliklar ro'yxati:</p>
+          <ul id="subjectsList" class="subjects-list"></ul>
+
+          <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Haftalik Dars Jadvali</h3>
+          <div style="overflow-x: auto;">
+            <table class="schedule-table" id="scheduleTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DTM SECTION -->
+    <section id="dtmSection" class="hidden">
+      <div class="hero">
+        <h1>DTM Tayyorgarlik Testi</h1>
+        <p>Bitiruvchi sinflar uchun Davlat Test Markazi standartlaridagi maxsus tayyorgarlik testlari</p>
+      </div>
+
+      <div class="card" id="dtmSetupCard">
+        <h2 style="text-align: center; margin-bottom: 1rem;">Haqiqiy DTM testigacha qoldi:</h2>
+        <div class="countdown" id="countdown">
+          <div class="time-box"><span class="num" id="tmDays">00</span><span class="label">Kun</span></div>
+          <div class="time-box"><span class="num" id="tmHours">00</span><span class="label">Soat</span></div>
+          <div class="time-box"><span class="num" id="tmMins">00</span><span class="label">Daqiqa</span></div>
+          <div class="time-box"><span class="num" id="tmSecs">00</span><span class="label">Soniya</span></div>
+        </div>
+
+        <div class="grid grid-2" style="max-width: 800px; margin: 2rem auto;">
+          <div class="form-group">
+            <label>Sinfni tanlang</label>
+            <select id="dtmGrade">
+              <option value="9">9-sinf (Asosiy maktab bitiruvchilari)</option>
+              <option value="11" selected>11-sinf (Umumiy o'rta ta'lim bitiruvchilari)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Kelayotgan Testlar</label>
+            <ul id="dtmTestsList" style="list-style: none; color: var(--text-muted); background: var(--bg2); padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--glass-border);"></ul>
+          </div>
+          <div class="form-group">
+            <label>Ismingiz</label>
+            <input type="text" id="dtmFirstName" placeholder="Ismingizni kiriting" />
+          </div>
+          <div class="form-group">
+            <label>Familiyangiz</label>
+            <input type="text" id="dtmLastName" placeholder="Familiyangizni kiriting" />
+          </div>
+        </div>
+        
+        <div class="text-center mt-4">
+          <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 3rem;" onclick="startDTM()">🚀 Testni Boshlash</button>
+        </div>
+      </div>
+
+      <!-- DTM iframe container -->
+      <div id="dtmIframeContainer" class="card hidden animate-in" style="height: 800px; padding: 0; display: flex; flex-direction: column;">
+        <div style="padding: 1rem 2rem; background: var(--bg2); border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; border-radius: 16px 16px 0 0;">
+          <h2 style="margin: 0; font-size: 1.2rem;">DTM Test Jarayoni</h2>
+          <button class="btn btn-danger" onclick="closeDTM()">❌ Yopish</button>
+        </div>
+        <iframe id="dtmIframe" src="" style="flex: 1; border-radius: 0 0 16px 16px;"></iframe>
+      </div>
+    </section>
+
+    <!-- HOMEWORK SECTION -->
+    <section id="homeworkSection" class="hidden">
+      <div class="hero">
+        <h1>Uyga Vazifa Daftari</h1>
+        <p>Hafta kunlari va fanlar bo'yicha uyga vazifalarni belgilash va saqlash</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Hafta kunini tanlang</h3>
+          <select id="hwDaySelect" class="mt-2">
+            <option value="">-- Kun tanlang --</option>
+            <option value="Dushanba">Dushanba</option>
+            <option value="Seshanba">Seshanba</option>
+            <option value="Chorshanba">Chorshanba</option>
+            <option value="Payshanba">Payshanba</option>
+            <option value="Juma">Juma</option>
+            <option value="Shanba">Shanba</option>
+          </select>
+
+          <h3 class="mt-4">Fanni tanlang</h3>
+          <select id="hwSubjectSelect" class="mt-2" disabled>
+            <option value="">-- Avval kunni tanlang --</option>
+          </select>
+        </div>
+
+        <div class="card" style="grid-column: span 2;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>Vazifa daftari</h3>
+            <span id="hwBadge" class="day-badge">...</span>
+          </div>
+          <textarea id="hwTextarea" rows="10" placeholder="Shu yerga uyga vazifani yozing..." style="width: 100%; padding: 1rem; background: var(--bg2); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text); font-family: inherit; resize: vertical;" disabled></textarea>
+          <div class="text-right mt-2" style="text-align: right;">
+            <button class="btn btn-primary" id="saveHwBtn" onclick="saveHomework()" disabled>💾 Saqlash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
